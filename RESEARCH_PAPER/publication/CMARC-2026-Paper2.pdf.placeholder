@@ -1,0 +1,7 @@
+[PLACEHOLDER FOR ACTUAL PDF]
+Paper: Autonomous Resilience: AI-Governed, Quantum-Resistant Distributed Systems
+Authors: Jason Dano, PI ChatGPT, PI DeepSeek
+Pages: ~120 pages (estimated from 32,725 words)
+Format: ACM Conference Proceedings
+Status: LaTeX source ready for compilation
+Compilation Command: pdflatex CMARC-2026-Paper2.tex

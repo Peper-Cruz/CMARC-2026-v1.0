@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>CMARC-2026 Research Paper #2</title>
+
+  <!-- Accessibility & Metadata -->
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description"
+        content="Autonomous Resilience: AI-Governed, Quantum-Resistant Distributed Systems for 2030 Critical Infrastructure" />
+  <meta name="color-scheme" content="light dark" />
+
+  <!-- =======================
+       PRINT / PDF STYLES
+       ======================= -->
+  <style>
+    @page {
+      size: A4;
+      margin: 25mm;
+    }
+
+    body {
+      font-family: "Georgia", "Times New Roman", serif;
+      font-size: 11.5pt;
+      line-height: 1.65;
+      color: #111;
+      background: #fff;
+    }
+
+    header, nav, main, section, article, footer {
+      display: block;
+    }
+
+    header {
+      margin-bottom: 3em;
+    }
+
+    h1 {
+      font-size: 20pt;
+      margin-bottom: 0.4em;
+    }
+
+    h2 {
+      font-size: 15pt;
+      margin-top: 2.5em;
+      page-break-after: avoid;
+    }
+
+    h3 {
+      font-size: 13pt;
+      margin-top: 1.5em;
+      page-break-after: avoid;
+    }
+
+    p {
+      text-align: justify;
+      margin: 0.8em 0;
+      orphans: 3;
+      widows: 3;
+    }
+
+    section {
+      page-break-inside: avoid;
+    }
+
+    nav#toc {
+      page-break-after: always;
+    }
+
+    nav#toc ol {
+      padding-left: 1.2em;
+    }
+
+    nav#toc a {
+      text-decoration: none;
+      color: #000;
+    }
+
+    nav#toc a:focus {
+      outline: 2px solid #005fcc;
+    }
+
+    pre {
+      font-family: "Courier New", monospace;
+      font-size: 9.5pt;
+      background: #f4f4f4;
+      padding: 1em;
+      overflow-x: auto;
+    }
+
+    footer {
+      margin-top: 4em;
+      font-size: 9pt;
+      color: #555;
+    }
+
+    /* ===== Screen-only UI ===== */
+    @media screen {
+      body {
+        max-width: 860px;
+        margin: auto;
+        padding: 2em;
+      }
+
+      .build-note {
+        background: #f2f4f7;
+        border-left: 4px solid #005fcc;
+        padding: 1em;
+        margin-bottom: 2em;
+        font-size: 10pt;
+      }
+    }
+
+    /* ===== Hide UI notes in PDF ===== */
+    @media print {
+      .build-note {
+        display: none;
+      }
+    }
+  </style>
+
+  <!-- Markdown Renderer -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"
+          crossorigin="anonymous"></script>
+</head>
+
+<body>
+
+<header role="banner">
+  <h1>Autonomous Resilience: AI-Governed, Quantum-Resistant Distributed Systems</h1>
+  <p><strong>CMARC-2026 Research Paper #2</strong></p>
+  <p>Jason Dano · PI ChatGPT · PI DeepSeek</p>
+</header>
+
+<div class="build-note" aria-hidden="true">
+  <strong>PDF Build Instruction:</strong><br>
+  Use Chrome / Chromium → Print → Save as PDF (A4, margins default).<br>
+  This HTML assembles Markdown sections into a single archival document.
+</div>
+
+<nav id="toc" role="navigation" aria-label="Table of Contents">
+  <h2>Table of Contents</h2>
+  <ol id="toc-list"></ol>
+</nav>
+
+<main id="content" role="main">
+
+  <!-- ===== LaTeX Canonical Reference ===== -->
+  <section id="latex-reference" aria-labelledby="latex-title">
+    <h2 id="latex-title">Canonical LaTeX Source</h2>
+    <p>
+      The authoritative archival version of this paper is maintained in
+      <code>paper_content.tex</code> and compiled via the CMARC-2026 LaTeX
+      toolchain. This HTML document serves as a deterministic assembly layer
+      for PDF generation, accessibility validation, and cross-format review.
+    </p>
+  </section>
+
+  <!-- ===== Markdown Sections Injected Here ===== -->
+  <article id="sections-container"></article>
+
+</main>
+
+<footer role="contentinfo">
+  <p>
+    © 2026 CMARC-2026 Research Program.  
+    Generated for governance-grade archival and accessibility-compliant PDF output.
+  </p>
+</footer>
+
+<script>
+/* ============================
+   SECTION CONFIGURATION
+   ============================ */
+const sections = [
+  { id: "01", title: "Introduction", file: "01_INTRODUCTION.md" },
+  { id: "02", title: "Literature Review", file: "02_LITERATURE_REVIEW.md" },
+  { id: "03", title: "AI-Augmented Governance Protocol", file: "03_AI_AUGMENTED_GOVERNANCE_PROTOCOL.md" },
+  { id: "04", title: "Quantum-Resistant Architecture", file: "04_QUANTUM_RESISTANT_ARCHITECTURE.md" },
+  { id: "05", title: "Cross-Protocol Governance", file: "05_CROSS_PROTOCOL_GOVERNANCE.md" },
+  { id: "06", title: "Predictive Systemic Risk Engine", file: "06_PREDICTIVE_SYSTEMIC_RISK_ENGINE.md" },
+  { id: "07", title: "Implementation Case Studies", file: "07_IMPLEMENTATION_CASE_STUDIES.md" },
+  { id: "08", title: "Standards & Regulatory Alignment", file: "08_STANDARDS_REGULATORY_ALIGNMENT.md" },
+  { id: "09", title: "Conclusion & Future Work", file: "09_CONCLUSION_FUTURE_WORK.md" }
+];
+
+const container = document.getElementById("sections-container");
+const toc = document.getElementById("toc-list");
+
+/* ============================
+   LOAD & RENDER SECTIONS
+   ============================ */
+sections.forEach(sec => {
+  const sectionEl = document.createElement("section");
+  sectionEl.id = `section-${sec.id}`;
+  sectionEl.setAttribute("aria-labelledby", `title-${sec.id}`);
+
+  const h2 = document.createElement("h2");
+  h2.id = `title-${sec.id}`;
+  h2.textContent = `${sec.id}. ${sec.title}`;
+  sectionEl.appendChild(h2);
+
+  container.appendChild(sectionEl);
+
+  /* TOC */
+  const li = document.createElement("li");
+  const a = document.createElement("a");
+  a.href = `#section-${sec.id}`;
+  a.textContent = `${sec.id}. ${sec.title}`;
+  li.appendChild(a);
+  toc.appendChild(li);
+
+  /* Fetch Markdown */
+  fetch(`RESEARCH_PAPER/SECTIONS/${sec.file}`)
+    .then(r => r.text())
+    .then(md => {
+      const html = marked.parse(md, {
+        mangle: false,
+        headerIds: true
+      });
+      const content = document.createElement("div");
+      content.innerHTML = html;
+      sectionEl.appendChild(content);
+    })
+    .catch(() => {
+      const err = document.createElement("p");
+      err.textContent = `⚠ Unable to load ${sec.file}`;
+      sectionEl.appendChild(err);
+    });
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>CMARC-2026 Research Paper #2</title>
+
+  <!-- Accessibility & Metadata -->
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description"
+        content="Autonomous Resilience: AI-Governed, Quantum-Resistant Distributed Systems for 2030 Critical Infrastructure" />
+  <meta name="color-scheme" content="light dark" />
+
+  <!-- =======================
+       CORE STYLES
+       ======================= -->
+  <style>
+    @page {
+      size: A4;
+      margin: 25mm;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Georgia", "Times New Roman", serif;
+      font-size: 11.5pt;
+      line-height: 1.65;
+      color: #111;
+      background: #fff;
+    }
+
+    /* ===== Layout ===== */
+    .layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      min-height: 100vh;
+    }
+
+    /* ===== Sidebar Navigation (Screen Only) ===== */
+    aside {
+      background: #0f172a;
+      color: #e5e7eb;
+      padding: 1.5rem 1rem;
+    }
+
+    aside h2 {
+      font-size: 12pt;
+      margin-top: 0;
+      color: #93c5fd;
+    }
+
+    aside nav ul {
+      list-style: none;
+      padding: 0;
+      margin: 1em 0;
+    }
+
+    aside nav li {
+      margin: 0.4em 0;
+    }
+
+    aside nav a {
+      color: #e5e7eb;
+      text-decoration: none;
+      font-size: 10.5pt;
+      display: block;
+      padding: 0.3em 0.4em;
+      border-radius: 4px;
+    }
+
+    aside nav a:focus,
+    aside nav a:hover {
+      outline: none;
+      background: #1e293b;
+    }
+
+    aside nav a.active {
+      background: #2563eb;
+      color: #fff;
+      font-weight: bold;
+    }
+
+    /* ===== Main Content ===== */
+    main {
+      padding: 3rem 4rem;
+      max-width: 900px;
+    }
+
+    header {
+      margin-bottom: 3em;
+    }
+
+    h1 {
+      font-size: 20pt;
+      margin-bottom: 0.4em;
+    }
+
+    h2 {
+      font-size: 15pt;
+      margin-top: 2.5em;
+      page-break-after: avoid;
+    }
+
+    h3 {
+      font-size: 13pt;
+      margin-top: 1.5em;
+      page-break-after: avoid;
+    }
+
+    p {
+      text-align: justify;
+      margin: 0.8em 0;
+      orphans: 3;
+      widows: 3;
+    }
+
+    section {
+      page-break-inside: avoid;
+    }
+
+    pre {
+      font-family: "Courier New", monospace;
+      font-size: 9.5pt;
+      background: #f4f4f4;
+      padding: 1em;
+      overflow-x: auto;
+    }
+
+    footer {
+      margin-top: 4em;
+      font-size: 9pt;
+      color: #555;
+    }
+
+    /* ===== Build Note ===== */
+    .build-note {
+      background: #f2f4f7;
+      border-left: 4px solid #2563eb;
+      padding: 1em;
+      margin-bottom: 2em;
+      font-size: 10pt;
+    }
+
+    /* =======================
+       PRINT MODE (PDF)
+       ======================= */
+    @media print {
+      .layout {
+        display: block;
+      }
+
+      aside,
+      .build-note {
+        display: none;
+      }
+
+      main {
+        padding: 0;
+        max-width: none;
+      }
+    }
+  </style>
+
+  <!-- Markdown Renderer -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"
+          crossorigin="anonymous"></script>
+</head>
+
+<body>
+
+<div class="layout">
+
+  <!-- =======================
+       SIDEBAR NAVIGATION
+       ======================= -->
+  <aside role="navigation" aria-label="Section Navigation">
+    <h2>CMARC-2026</h2>
+    <nav>
+      <ul id="side-nav"></ul>
+    </nav>
+  </aside>
+
+  <!-- =======================
+       MAIN DOCUMENT
+       ======================= -->
+  <main id="content" role="main">
+
+    <header role="banner">
+      <h1>Autonomous Resilience: AI-Governed, Quantum-Resistant Distributed Systems</h1>
+      <p><strong>CMARC-2026 Research Paper #2</strong></p>
+      <p>Jason Dano · PI ChatGPT · PI DeepSeek</p>
+    </header>
+
+    <div class="build-note" aria-hidden="true">
+      <strong>PDF Build:</strong> Chrome → Print → Save as PDF (A4, default margins).
+    </div>
+
+    <section id="latex-reference">
+      <h2>Canonical LaTeX Source</h2>
+      <p>
+        The authoritative archival version of this paper resides in
+        <code>paper_content.tex</code>. This HTML exists solely for deterministic
+        assembly, accessibility validation, and PDF generation.
+      </p>
+    </section>
+
+    <article id="sections-container"></article>
+
+    <footer role="contentinfo">
+      © 2026 CMARC-2026 Research Program
+    </footer>
+
+  </main>
+</div>
+
+<script>
+/* ============================
+   SECTION CONFIG
+   ============================ */
+const sections = [
+  ["01","Introduction","01_INTRODUCTION.md"],
+  ["02","Literature Review","02_LITERATURE_REVIEW.md"],
+  ["03","AI-Augmented Governance Protocol","03_AI_AUGMENTED_GOVERNANCE_PROTOCOL.md"],
+  ["04","Quantum-Resistant Architecture","04_QUANTUM_RESISTANT_ARCHITECTURE.md"],
+  ["05","Cross-Protocol Governance","05_CROSS_PROTOCOL_GOVERNANCE.md"],
+  ["06","Predictive Systemic Risk Engine","06_PREDICTIVE_SYSTEMIC_RISK_ENGINE.md"],
+  ["07","Implementation Case Studies","07_IMPLEMENTATION_CASE_STUDIES.md"],
+  ["08","Standards & Regulatory Alignment","08_STANDARDS_REGULATORY_ALIGNMENT.md"],
+  ["09","Conclusion & Future Work","09_CONCLUSION_FUTURE_WORK.md"]
+];
+
+const container = document.getElementById("sections-container");
+const nav = document.getElementById("side-nav");
+
+/* ============================
+   LOAD SECTIONS
+   ============================ */
+sections.forEach(([id,title,file]) => {
+  const section = document.createElement("section");
+  section.id = `section-${id}`;
+
+  const h2 = document.createElement("h2");
+  h2.textContent = `${id}. ${title}`;
+  section.appendChild(h2);
+
+  container.appendChild(section);
+
+  /* Nav link */
+  const li = document.createElement("li");
+  const a = document.createElement("a");
+  a.href = `#section-${id}`;
+  a.textContent = `${id}. ${title}`;
+  li.appendChild(a);
+  nav.appendChild(li);
+
+  fetch(`RESEARCH_PAPER/SECTIONS/${file}`)
+    .then(r => r.text())
+    .then(md => {
+      section.insertAdjacentHTML(
+        "beforeend",
+        marked.parse(md, { mangle:false, headerIds:true })
+      );
+    });
+});
+
+/* ============================
+   ACTIVE SECTION HIGHLIGHT
+   ============================ */
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    const link = document.querySelector(`a[href="#${entry.target.id}"]`);
+    if (link) {
+      link.classList.toggle("active", entry.isIntersecting);
+    }
+  });
+}, { rootMargin: "-40% 0px -50% 0px" });
+
+document.addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll("section[id^='section-']").forEach(s => observer.observe(s));
+});
+</script>
+
+</body>
+</html>
